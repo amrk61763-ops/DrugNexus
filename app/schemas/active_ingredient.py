@@ -31,6 +31,30 @@ class ReceptorStructure(BaseModel):
     download_url: str | None
 
 
+class EvidenceSource(BaseModel):
+    title: str
+    doi: str | None = None
+    pmid: str | None = None
+    pmcid: str | None = None
+    publication_year: int | None = None
+    url: str | None = None
+    license_code: str | None = None
+
+
+class EvidenceCitation(BaseModel):
+    evidence_id: str
+    field_key: str
+    claim_summary: str | None = None
+    paper_study_class: str | None = None
+    evidence_methods: list[str] = Field(default_factory=list)
+    evidence_method_groups: list[str] = Field(default_factory=list)
+    method_attributions: list = Field(default_factory=list)
+    evidence_role: str
+    relationship: str
+    confidence: float | None = None
+    source: EvidenceSource
+
+
 class ActiveIngredientResponse(BaseModel):
     pubchem_cid: str
     chembl_id: str | None
@@ -55,7 +79,7 @@ class ActiveIngredientResponse(BaseModel):
 
     used_in: list[TradeNameUsingIngredient]
     interactions: list[DrugInteraction] = Field(default_factory=list)
-    pdb_structures: list[ReceptorStructure]
+    pdb_structures: list[ReceptorStructure]\n    orion_evidence: list[EvidenceCitation] = Field(default_factory=list)
 
 
 class IngredientSearchResult(BaseModel):
