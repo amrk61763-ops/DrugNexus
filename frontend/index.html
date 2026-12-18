@@ -892,6 +892,40 @@
                       </div>
                     </div>
 
+                    <!-- Published ORION evidence citations -->
+                    <section x-show="ing.orion_evidence && ing.orion_evidence.length"
+                             class="border border-hair dark:border-dhair rounded-3xl p-6 sm:p-8 space-y-4">
+                      <div class="flex items-center justify-between gap-3">
+                        <h5 class="font-mono text-[11px] uppercase tracking-[0.2em] text-mute dark:text-[#9C9CA3]">Research Evidence &amp; Sources</h5>
+                        <span class="font-mono text-[10px] text-mute dark:text-[#9C9CA3]" x-text="ing.orion_evidence.length + ' verified citations'"></span>
+                      </div>
+                      <template x-for="ev in (ing.orion_evidence || [])" :key="ev.evidence_id">
+                        <article class="border-t border-hair dark:border-dhair pt-4 space-y-2">
+                          <div class="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-mute dark:text-[#9C9CA3]">
+                            <span x-text="ev.field_key"></span>
+                            <span>·</span>
+                            <span x-text="ev.paper_study_class || 'Study class not specified'"></span>
+                            <span>·</span>
+                            <span x-text="ev.evidence_role"></span>
+                          </div>
+                          <p x-show="ev.claim_summary" class="text-sm leading-relaxed" x-text="ev.claim_summary"></p>
+                          <p x-show="ev.evidence_methods && ev.evidence_methods.length" class="text-xs text-mute dark:text-[#9C9CA3]">
+                            Methods: <span x-text="(ev.evidence_methods || []).join(', ')"></span>
+                          </p>
+                          <p x-show="ev.evidence_method_groups && ev.evidence_method_groups.length" class="text-xs text-mute dark:text-[#9C9CA3]">
+                            Method groups: <span x-text="(ev.evidence_method_groups || []).join(', ')"></span>
+                          </p>
+                          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
+                            <span class="font-semibold" x-text="ev.source.title"></span>
+                            <span x-show="ev.source.publication_year" class="font-mono text-mute dark:text-[#9C9CA3]" x-text="ev.source.publication_year"></span>
+                            <a x-show="ev.source.url" :href="ev.source.url" target="_blank" rel="noopener noreferrer"
+                               class="underline underline-offset-4 decoration-hair dark:decoration-dhair">Open source ↗</a>
+                            <span x-show="ev.source.license_code" class="font-mono text-[10px] text-mute dark:text-[#9C9CA3]" x-text="ev.source.license_code"></span>
+                          </div>
+                        </article>
+                      </template>
+                    </section>
+
                     <!-- LiverTox -->
                     <div x-show="ing.livertox_summary" class="border border-hair dark:border-dhair rounded-3xl p-6 sm:p-8">
                       <h5 class="font-mono text-[11px] uppercase tracking-[0.2em] text-mute dark:text-[#9C9CA3] mb-3">LiverTox Summary</h5>

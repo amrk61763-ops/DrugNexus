@@ -9,7 +9,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import func, select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from .database import get_db
+from .database import get_db\nfrom .orion_evidence import fetch_published_orion_evidence
 from .models import (
     Drug,
     DrugIngredient,
@@ -221,5 +221,5 @@ async def get_by_display_name(display_name: str, db: AsyncSession = Depends(get_
         chembl_target_type=details.chembl_target_type if details else None,
         used_in=used_in_list,
         interactions=ix_by_cid.get(pubchem_cid, []),
-        pdb_structures=pdb_structures,
+        pdb_structures=pdb_structures,\n        orion_evidence=await fetch_published_orion_evidence(db, pubchem_cid),
     )

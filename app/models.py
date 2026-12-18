@@ -10,7 +10,7 @@
 
 from typing import Any
 
-from sqlalchemy import ForeignKey
+from sqlalchemy import DateTime, ForeignKey, Numeric, UniqueConstraint
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -30,8 +30,8 @@ class Ingredient(Base):
     __tablename__ = "ingredients"
 
     pubchem_cid: Mapped[str] = mapped_column(primary_key=True)
-    chembl_id: Mapped[str] = mapped_column()
-    display_name: Mapped[str] = mapped_column()
+    chembl_id: Mapped[str | None] = mapped_column()
+    display_name: Mapped[str | None] = mapped_column()
 
 
 class DrugIngredient(Base):
@@ -62,7 +62,7 @@ class IngredientDetail(Base):
     chembl_binding_site_comment: Mapped[str | None] = mapped_column()
     chembl_target_id: Mapped[str | None] = mapped_column()
     chembl_target_name: Mapped[str | None] = mapped_column()
-    chembl_target_type: Mapped[str | None] = mapped_column()
+    chembl_target_type: Mapped[str | None] = mapped_column()\n    fetched_at: Mapped[object | None] = mapped_column(DateTime(timezone=False))
 
 
 class IngredientDrugInteraction(Base):
@@ -91,8 +91,11 @@ class IngredientDrugInteraction(Base):
 
 class PdbReceptor(Base):
     __tablename__ = "pdb_receptors"
+    __table_args__ = (UniqueConstraint("pdb_id", name="pdb_receptors_pdb_id_key"),)
 
-    pdb_id: Mapped[str] = mapped_column(primary_key=True)
+    # Neon schema: receptor_id is the primary key; pdb_id is unique.
+    receptor_id: Mapped[int] = mapped_column(primary_key=True)
+    pdb_id: Mapped[str] = mapped_column()
     # عمود pubchem_cid ده jsonb فعليًا في الداتابيز - أحيانًا رقم مفرد
     # زي 5192، وأحيانًا array زي [967, 54684141] لو الـreceptor مرتبط
     # بأكتر من ligand. كان متعرّف قبل كده Mapped[str] وده اللي كان بيسبب
@@ -100,7 +103,7 @@ class PdbReceptor(Base):
     pubchem_cid: Mapped[Any] = mapped_column(JSONB)
     receptor_file_name: Mapped[str] = mapped_column()
     # resolution is usually a text like "2.0 Å" -> use str | None
-    resolution: Mapped[str | None] = mapped_column()
+    resolution: Mapped[float | None] = mapped_column(Numeric())
     # experiment_method is textual (e.g. "X-RAY DIFFRACTION")
     experiment_method: Mapped[str | None] = mapped_column()
     receptor_blob_pathname: Mapped[str] = mapped_column()
