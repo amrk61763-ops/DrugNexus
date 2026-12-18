@@ -38,7 +38,7 @@ class OrionNeonImporterTests(unittest.TestCase):
                 "evidence_id": "ev-1",
                 "source_id": "doi:10.1000/test",
                 "text": "A source quotation",
-                "role": "supporting",
+                "role": "context_limited",
                 "evidence_methods": ["molecular_docking"],
                 "evidence_method_groups": ["computational"],
             }],
